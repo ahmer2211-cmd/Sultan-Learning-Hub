@@ -1,0 +1,1811 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sultan Learning Hub</title>
+    <style>
+        :root {
+            --bg-sky: #e3f2fd;
+            --primary: #1565c0;
+            --primary-light: #2196f3;
+            --accent: #ff9800;
+            --success: #2e7d32;
+            --danger: #d32f2f;
+            --card-bg: #ffffff;
+            --text-dark: #1e293b;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(180deg, #e3f2fd 0%, #f8fafc 100%);
+            color: var(--text-dark);
+            margin: 0;
+            padding: 16px;
+            min-height: 100vh;
+        }
+
+        .app-shell {
+            max-width: 780px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            border-radius: 24px;
+            padding: 24px;
+            box-shadow: 0 12px 30px rgba(21, 101, 192, 0.12);
+            border: 3px solid #bbdefb;
+        }
+
+        .protocol-banner {
+            display: none;
+            background: #fff8e1;
+            border: 1.5px solid #ffb300;
+            color: #6d4c00;
+            padding: 12px 14px;
+            border-radius: 14px;
+            font-size: 0.92rem;
+            line-height: 1.45;
+            margin-bottom: 18px;
+            text-align: left;
+        }
+
+        .protocol-banner.visible {
+            display: block;
+        }
+
+        .brand-header {
+            text-align: center;
+            margin-bottom: 18px;
+        }
+
+        .brand-badge {
+            display: inline-block;
+            background: #e3f2fd;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 0.85rem;
+            padding: 5px 12px;
+            border-radius: 999px;
+            margin-bottom: 8px;
+        }
+
+        h1 {
+            margin: 4px 0;
+            color: var(--primary);
+            font-size: clamp(1.6rem, 4vw, 2.2rem);
+        }
+
+        .subtitle {
+            margin: 0;
+            color: #475569;
+            font-size: 0.98rem;
+        }
+
+        .screen {
+            display: none;
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 14px;
+            margin-top: 18px;
+        }
+
+        @media (min-width: 580px) {
+            .menu-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .menu-card {
+            background: #f8fafc;
+            border: 2px solid #cbd5e1;
+            border-radius: 18px;
+            padding: 18px 14px;
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .menu-card:hover, .menu-card:focus-visible {
+            transform: translateY(-2px);
+            border-color: var(--primary-light);
+            box-shadow: 0 6px 16px rgba(33, 150, 243, 0.14);
+            outline: none;
+        }
+
+        .menu-icon {
+            font-size: 2.1rem;
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        .menu-title {
+            font-weight: 700;
+            font-size: 1.05rem;
+            color: var(--text-dark);
+            display: block;
+        }
+
+        .menu-desc {
+            font-size: 0.85rem;
+            color: #64748b;
+            margin-top: 4px;
+            display: block;
+        }
+
+        .top-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        .selector-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 14px;
+            background: #f1f5f9;
+            padding: 12px;
+            border-radius: 14px;
+        }
+
+        .selector-box {
+            flex: 1 1 200px;
+            text-align: left;
+        }
+
+        .selector-box label {
+            display: block;
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: #475569;
+            margin-bottom: 4px;
+        }
+
+        select,
+        input[type="text"],
+        input[type="color"] {
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: 10px;
+            border: 1.5px solid #cbd5e1;
+            font-size: 0.98rem;
+            background: #ffffff;
+            color: var(--text-dark);
+        }
+
+        input[type="color"] {
+            height: 44px;
+            padding: 4px;
+        }
+
+        .btn {
+            border: none;
+            border-radius: 14px;
+            padding: 11px 16px;
+            font-size: 0.98rem;
+            font-weight: 700;
+            color: #ffffff;
+            background: var(--primary-light);
+            cursor: pointer;
+            min-height: 44px;
+            transition: transform 0.12s ease, opacity 0.15s ease;
+        }
+
+        .btn:hover:not(:disabled) {
+            opacity: 0.94;
+        }
+
+        .btn:active:not(:disabled) {
+            transform: scale(0.98);
+        }
+
+        .btn:disabled {
+            opacity: 0.55;
+            cursor: not-allowed;
+        }
+
+        .btn-secondary {
+            background: #64748b;
+        }
+
+        .btn-accent {
+            background: var(--accent);
+        }
+
+        .btn-success {
+            background: var(--success);
+        }
+
+        .btn-danger {
+            background: var(--danger);
+        }
+
+        .btn-purple {
+            background: #5e35b1;
+        }
+
+        .btn-sm {
+            padding: 8px 12px;
+            font-size: 0.86rem;
+            min-height: 38px;
+            border-radius: 10px;
+        }
+
+        .stage-card {
+            background: #f8fafc;
+            border: 2px solid #e2e8f0;
+            border-radius: 20px;
+            padding: 20px;
+            text-align: center;
+            transition: background-color 0.35s ease, border-color 0.35s ease;
+        }
+
+        .visual-box {
+            min-height: 150px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 10px auto;
+        }
+
+        .emoji-display {
+            font-size: clamp(3.8rem, 11vw, 5.8rem);
+            line-height: 1.1;
+            transition: transform 0.25s ease;
+        }
+
+        .emoji-display.celebrate {
+            transform: scale(1.12);
+        }
+
+        .photo-display {
+            width: 170px;
+            height: 170px;
+            object-fit: cover;
+            border-radius: 18px;
+            border: 3px solid var(--accent);
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12);
+            transition: transform 0.25s ease;
+        }
+
+        .photo-display.celebrate {
+            transform: scale(1.06);
+        }
+
+        .color-swatch {
+            width: 155px;
+            height: 155px;
+            border-radius: 24px;
+            border: 4px solid #cbd5e1;
+            background: #f1f5f9;
+            color: #334155;
+            font-size: 3rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.6), 0 6px 14px rgba(0, 0, 0, 0.08);
+            transition: background-color 0.35s ease, transform 0.25s ease;
+        }
+
+        .color-swatch.revealed {
+            transform: scale(1.05);
+        }
+
+        .spell-slots {
+            font-size: clamp(1.4rem, 4.8vw, 2.3rem);
+            font-weight: 800;
+            letter-spacing: 6px;
+            margin: 12px 0;
+            padding: 12px;
+            background: #ffffff;
+            border-radius: 14px;
+            border: 2px dashed #cbd5e1;
+            word-break: break-word;
+        }
+
+        .spell-slots.sentence-mode {
+            letter-spacing: 1px;
+            font-size: clamp(1.2rem, 3.6vw, 1.75rem);
+        }
+
+        .prompt-text {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin: 8px 0 4px;
+        }
+
+        .feedback-text {
+            min-height: 28px;
+            font-size: 0.98rem;
+            font-weight: 600;
+            color: #334155;
+            margin: 4px 0 10px;
+        }
+
+        .mic-btn {
+            width: 86px;
+            height: 86px;
+            border-radius: 50%;
+            border: 4px solid #ffffff;
+            background: var(--success);
+            color: #ffffff;
+            font-size: 2.1rem;
+            cursor: pointer;
+            box-shadow: 0 8px 18px rgba(46, 125, 50, 0.28);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin: 8px auto;
+        }
+
+        .mic-btn.listening {
+            background: var(--danger);
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(211, 47, 47, 0.55); }
+            70% { box-shadow: 0 0 0 16px rgba(211, 47, 47, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(211, 47, 47, 0); }
+        }
+
+        .recorder-box {
+            margin-top: 16px;
+            padding: 12px;
+            background: #e8f5e9;
+            border-radius: 16px;
+            border: 1px solid #c8e6c9;
+        }
+
+        .recorder-title {
+            font-weight: 700;
+            font-size: 0.92rem;
+            color: var(--success);
+            margin-bottom: 8px;
+        }
+
+        .recorder-status {
+            font-size: 0.86rem;
+            color: #1b5e20;
+            margin-top: 6px;
+            min-height: 18px;
+        }
+
+        .nav-controls {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 12px;
+            flex-wrap: wrap;
+        }
+
+        .admin-section {
+            background: #fff8f0;
+            border: 2px dashed #ffb74d;
+            border-radius: 18px;
+            padding: 16px;
+            margin-bottom: 18px;
+            text-align: left;
+        }
+
+        .admin-section h3 {
+            margin-top: 0;
+            color: #e65100;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+
+        @media (min-width: 580px) {
+            .grid-2 {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .field-group {
+            margin-bottom: 12px;
+        }
+
+        .field-group label {
+            display: block;
+            font-weight: 700;
+            font-size: 0.88rem;
+            margin-bottom: 5px;
+            color: #334155;
+        }
+
+        .field-group input[type="file"] {
+            width: 100%;
+            font-size: 0.9rem;
+        }
+
+        .item-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            max-height: 240px;
+            overflow-y: auto;
+            margin-top: 10px;
+        }
+
+        .item-card {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 10px 12px;
+        }
+
+        .item-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            font-size: 0.92rem;
+        }
+
+        .item-thumb {
+            width: 38px;
+            height: 38px;
+            border-radius: 8px;
+            object-fit: cover;
+            border: 1px solid #cbd5e1;
+        }
+
+        .color-dot {
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            border: 2px solid #94a3b8;
+            display: inline-block;
+        }
+
+        .item-actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .badge-pill {
+            background: #e0f2fe;
+            color: #0369a1;
+            font-size: 0.76rem;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 999px;
+        }
+    </style>
+</head>
+<body>
+    <div class="app-shell">
+        <div id="protocol-banner" class="protocol-banner" role="status">
+            <strong>Microphone Tip:</strong> This page is opened directly from local storage (<code>file://</code>).
+            Desktop and mobile browsers often prompt repeatedly or restrict speech recognition on <code>file://</code>.
+            For smooth microphone support, run it via a local server (such as <code>http://localhost</code>) or an <code>https://</code> host / Android APK with microphone permission enabled.
+        </div>
+
+        <header class="brand-header">
+            <span class="brand-badge">Sultan Learning Hub</span>
+<img src="SCA Logo.png" alt="Sultan Education System" style="width: 110px; height: 110px; object-fit: contain; display: block; margin: 0 auto 10px auto;">
+            <h1>Sultan Learning Hub</h1>
+            <p class="subtitle">Multi-Segment Voice Learning &amp; Admin Builder</p>
+        </header>
+
+        <!-- MAIN MENU -->
+        <section id="menu-screen" class="screen active" aria-label="Main Menu">
+            <div class="menu-grid">
+                <button type="button" class="menu-card" onclick="openLearnWithSegment('alphabet')">
+                    <span class="menu-icon">🔤</span>
+                    <span class="menu-title">Alphabet &amp; Words</span>
+                    <span class="menu-desc">Letter-by-letter &amp; full word voice practice</span>
+                </button>
+                <button type="button" class="menu-card" onclick="openLearnWithSegment('colors')">
+                    <span class="menu-icon">🎨</span>
+                    <span class="menu-title">Colors</span>
+                    <span class="menu-desc">Spell color names &amp; reveal colors</span>
+                </button>
+                <button type="button" class="menu-card" onclick="openLearnWithSegment('numbers')">
+                    <span class="menu-icon">🔢</span>
+                    <span class="menu-title">123 Numbers</span>
+                    <span class="menu-desc">Practice numbers &amp; number words</span>
+                </button>
+                <button type="button" class="menu-card" onclick="openLearnWithSegment('shapes')">
+                    <span class="menu-icon">🔺</span>
+                    <span class="menu-title">Shapes</span>
+                    <span class="menu-desc">Learn &amp; speak shape names</span>
+                </button>
+                <button type="button" class="menu-card" onclick="openLearnWithSegment('sentences')">
+                    <span class="menu-icon">💬</span>
+                    <span class="menu-title">Sentences (Level 3+)</span>
+                    <span class="menu-desc">Speak complete sentences clearly</span>
+                </button>
+                <button type="button" class="menu-card" onclick="openScreen('admin-screen')">
+                    <span class="menu-icon">⚙️</span>
+                    <span class="menu-title">Admin Studio</span>
+                    <span class="menu-desc">Create segments, levels &amp; items via UI</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- LEARNING SCREEN -->
+        <section id="learn-screen" class="screen" aria-label="Learning Stage">
+            <div class="top-bar">
+                <button type="button" class="btn btn-secondary btn-sm" onclick="openScreen('menu-screen')">Main Menu</button>
+                <button type="button" class="btn btn-accent btn-sm" onclick="openScreen('admin-screen')">Admin Studio</button>
+            </div>
+
+            <div class="selector-bar">
+                <div class="selector-box">
+                    <label for="learn-segment-select">Segment</label>
+                    <select id="learn-segment-select" onchange="onLearnSegmentChange()"></select>
+                </div>
+                <div class="selector-box">
+                    <label for="learn-level-select">Level</label>
+                    <select id="learn-level-select" onchange="onLearnLevelChange()"></select>
+                </div>
+            </div>
+
+            <div id="learn-stage" class="stage-card">
+                <div id="learn-visual" class="visual-box"></div>
+                <div id="learn-slots" class="spell-slots">_ _ _ _ _</div>
+                <div id="learn-prompt" class="prompt-text">Say Letter A</div>
+                <div id="learn-feedback" class="feedback-text">Tap the microphone and speak.</div>
+
+                <button type="button" id="learn-mic-btn" class="mic-btn" aria-label="Speak Answer" onclick="toggleRecognition()">🎤</button>
+
+                <div class="nav-controls">
+                    <button type="button" class="btn btn-secondary btn-sm" onclick="prevItem()">Previous</button>
+                    <button type="button" class="btn btn-accent btn-sm" onclick="nextItem()">Next</button>
+                </div>
+
+                <div class="recorder-box">
+                    <div class="recorder-title">Child Voice Recorder (Current Item)</div>
+                    <button type="button" id="rec-toggle-btn" class="btn btn-success btn-sm" onclick="toggleVoiceRecording()">Record Voice</button>
+                    <button type="button" class="btn btn-purple btn-sm" onclick="playRecordedVoice()">Listen My Voice</button>
+                    <div id="rec-status" class="recorder-status">No recording saved yet.</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ADMIN STUDIO SCREEN -->
+        <section id="admin-screen" class="screen" aria-label="Admin Studio">
+            <div class="top-bar">
+                <button type="button" class="btn btn-secondary btn-sm" onclick="openScreen('menu-screen')">Main Menu</button>
+                <button type="button" class="btn btn-sm" onclick="openScreen('learn-screen')">Go to Learning</button>
+            </div>
+
+            <!-- 1. CREATE NEW SEGMENT -->
+            <div class="admin-section">
+                <h3>1. Create New Segment</h3>
+                <div class="grid-2">
+                    <div class="field-group">
+                        <label for="new-segment-name">Segment Name</label>
+                        <input type="text" id="new-segment-name" placeholder="e.g. Animals, Fruits, Phonics">
+                    </div>
+                    <div class="field-group">
+                        <label for="new-segment-icon">Segment Emoji Icon</label>
+                        <input type="text" id="new-segment-icon" placeholder="e.g. 🐾">
+                    </div>
+                </div>
+                <button type="button" class="btn btn-success btn-sm" onclick="createNewSegment()">Create Segment</button>
+                <div id="admin-segments-list" class="item-list"></div>
+            </div>
+
+            <!-- 2. CREATE NEW LEVEL INSIDE A SEGMENT -->
+            <div class="admin-section">
+                <h3>2. Add New Level to a Segment</h3>
+                <div class="grid-2">
+                    <div class="field-group">
+                        <label for="level-target-segment">Select Segment</label>
+                        <select id="level-target-segment" onchange="renderAdminLevelsList()"></select>
+                    </div>
+                    <div class="field-group">
+                        <label for="new-level-name">New Level Title</label>
+                        <input type="text" id="new-level-name" placeholder="e.g. Level 3: Sentences">
+                    </div>
+                </div>
+                <div class="field-group">
+                    <label for="new-level-mode">Speaking Mode for This Level</label>
+                    <select id="new-level-mode">
+                        <option value="letters">Letter-by-Letter (Spell step by step)</option>
+                        <option value="full">Full Word / Number / Shape / Sentence</option>
+                    </select>
+                </div>
+                <button type="button" class="btn btn-success btn-sm" onclick="createNewLevel()">Add Level</button>
+                <div id="admin-levels-list" class="item-list"></div>
+            </div>
+
+            <!-- 3. ADD / EDIT ITEMS INSIDE SEGMENT & LEVEL -->
+            <div class="admin-section">
+                <h3 id="item-form-title">3. Add Learning Item</h3>
+                <div class="grid-2">
+                    <div class="field-group">
+                        <label for="item-segment-select">Target Segment</label>
+                        <select id="item-segment-select" onchange="syncItemLevelDropdown(); renderAdminItemsList();"></select>
+                    </div>
+                    <div class="field-group">
+                        <label for="item-level-select">Target Level</label>
+                        <select id="item-level-select" onchange="renderAdminItemsList()"></select>
+                    </div>
+                </div>
+                <div class="field-group">
+                    <label for="item-text-input">Target Word / Number / Shape / Sentence</label>
+                    <input type="text" id="item-text-input" placeholder="e.g. apple, 5, circle, I see a cat">
+                </div>
+                <div class="grid-2">
+                    <div class="field-group">
+                        <label for="item-image-input">Upload Photo (Gallery / Camera)</label>
+                        <input type="file" id="item-image-input" accept="image/*" capture="environment">
+                    </div>
+                    <div class="field-group">
+                        <label for="item-emoji-input">Or Emoji</label>
+                        <input type="text" id="item-emoji-input" placeholder="e.g. 🐱 or 5️⃣">
+                    </div>
+                </div>
+                <div class="field-group">
+                    <label for="item-color-input">Color Highlight (Optional, great for Colors or Shapes)</label>
+                    <input type="color" id="item-color-input" value="#2196f3">
+                </div>
+                <div class="item-actions">
+                    <button type="button" id="save-item-btn" class="btn btn-success btn-sm" onclick="saveLearningItem()">Save Item</button>
+                    <button type="button" id="cancel-edit-item-btn" class="btn btn-secondary btn-sm" style="display: none;" onclick="cancelEditItem()">Cancel Edit</button>
+                </div>
+
+                <hr style="border: 0; border-top: 1px solid #ffe0b2; margin: 16px 0;">
+                <h4 style="margin: 0 0 6px; color: #334155;">Items in Selected Segment &amp; Level</h4>
+                <div id="admin-items-list" class="item-list"></div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        (function () {
+            if (window.location.protocol === "file:") {
+                document.getElementById("protocol-banner").classList.add("visible");
+            }
+        })();
+
+        const HUB_STORAGE_KEY = "sultan_learning_hub_v2";
+
+        const DEFAULT_HUB_DATA = {
+            segments: [
+                {
+                    id: "alphabet",
+                    name: "Alphabet & Words",
+                    icon: "🔤",
+                    levels: [
+                        {
+                            id: "alpha-l1",
+                            name: "Level 1: Letter by Letter",
+                            mode: "letters",
+                            items: [
+                                { id: "a1", text: "apple", type: "emoji", visual: "🍎", color: "" },
+                                { id: "a2", text: "ball", type: "emoji", visual: "⚽", color: "" },
+                                { id: "a3", text: "cat", type: "emoji", visual: "🐱", color: "" }
+                            ]
+                        },
+                        {
+                            id: "alpha-l2",
+                            name: "Level 2: Full Word",
+                            mode: "full",
+                            items: [
+                                { id: "a4", text: "apple", type: "emoji", visual: "🍎", color: "" },
+                                { id: "a5", text: "ball", type: "emoji", visual: "⚽", color: "" },
+                                { id: "a6", text: "dog", type: "emoji", visual: "🐶", color: "" }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    id: "colors",
+                    name: "Colors",
+                    icon: "🎨",
+                    levels: [
+                        {
+                            id: "col-l1",
+                            name: "Level 1: Spell Color Letters",
+                            mode: "letters",
+                            items: [
+                                { id: "c1", text: "red", type: "emoji", visual: "🔴", color: "#e53935" },
+                                { id: "c2", text: "blue", type: "emoji", visual: "🔵", color: "#1e88e5" },
+                                { id: "c3", text: "green", type: "emoji", visual: "🟢", color: "#43a047" }
+                            ]
+                        },
+                        {
+                            id: "col-l2",
+                            name: "Level 2: Say Color Name",
+                            mode: "full",
+                            items: [
+                                { id: "c4", text: "yellow", type: "emoji", visual: "🟡", color: "#fdd835" },
+                                { id: "c5", text: "orange", type: "emoji", visual: "🟠", color: "#fb8c00" }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    id: "numbers",
+                    name: "123 Numbers",
+                    icon: "🔢",
+                    levels: [
+                        {
+                            id: "num-l1",
+                            name: "Level 1: Spell Number Word",
+                            mode: "letters",
+                            items: [
+                                { id: "n1", text: "one", type: "emoji", visual: "1️⃣", color: "" },
+                                { id: "n2", text: "two", type: "emoji", visual: "2️⃣", color: "" },
+                                { id: "n3", text: "three", type: "emoji", visual: "3️⃣", color: "" }
+                            ]
+                        },
+                        {
+                            id: "num-l2",
+                            name: "Level 2: Say Number",
+                            mode: "full",
+                            items: [
+                                { id: "n4", text: "one", type: "emoji", visual: "1️⃣", color: "" },
+                                { id: "n5", text: "five", type: "emoji", visual: "5️⃣", color: "" },
+                                { id: "n6", text: "ten", type: "emoji", visual: "🔟", color: "" }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    id: "shapes",
+                    name: "Shapes",
+                    icon: "🔺",
+                    levels: [
+                        {
+                            id: "shp-l1",
+                            name: "Level 1: Spell Shape",
+                            mode: "letters",
+                            items: [
+                                { id: "s1", text: "star", type: "emoji", visual: "⭐", color: "#fbc02d" },
+                                { id: "s2", text: "heart", type: "emoji", visual: "❤️", color: "#e53935" }
+                            ]
+                        },
+                        {
+                            id: "shp-l2",
+                            name: "Level 2: Say Shape Name",
+                            mode: "full",
+                            items: [
+                                { id: "s3", text: "circle", type: "emoji", visual: "⭕", color: "#1e88e5" },
+                                { id: "s4", text: "triangle", type: "emoji", visual: "🔺", color: "#fb8c00" }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    id: "sentences",
+                    name: "Sentences",
+                    icon: "💬",
+                    levels: [
+                        {
+                            id: "sen-l3",
+                            name: "Level 3: Speak the Sentence",
+                            mode: "full",
+                            items: [
+                                { id: "sn1", text: "i see a cat", type: "emoji", visual: "🐱", color: "" },
+                                { id: "sn2", text: "this is a red apple", type: "emoji", visual: "🍎", color: "" }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        };
+
+        const LETTER_PHONETICS = {
+            a: ["a", "aa", "aah", "ah", "ay", "ae", "aeh", "eh", "hey", "eight", "ate"],
+            b: ["b", "ba", "bah", "be", "bee", "bi", "bih", "pea"],
+            c: ["c", "ca", "ce", "see", "sea", "si", "cee", "she"],
+            d: ["d", "da", "dah", "de", "dee", "di", "dih", "the"],
+            e: ["e", "ee", "eh", "ih", "he", "ea"],
+            f: ["f", "ef", "eff", "af", "aff", "if"],
+            g: ["g", "ga", "ge", "gee", "ji", "je", "jee"],
+            h: ["h", "ha", "aitch", "age", "ache", "each"],
+            i: ["i", "eye", "ai", "aye", "hi", "high"],
+            j: ["j", "ja", "jay", "je", "jey"],
+            k: ["k", "ka", "kay", "ke", "key", "ok", "okay"],
+            l: ["l", "la", "el", "ell", "al", "all"],
+            m: ["m", "ma", "em", "am", "im"],
+            n: ["n", "na", "en", "an", "in", "hen"],
+            o: ["o", "oh", "owe", "au", "aw", "uh"],
+            p: ["p", "pa", "pah", "pe", "pee", "pea", "pi", "bih"],
+            q: ["q", "qua", "cue", "queue", "kyu"],
+            r: ["r", "ra", "are", "ar", "our", "hour"],
+            s: ["s", "sa", "es", "ess", "as", "is", "us"],
+            t: ["t", "ta", "tah", "te", "tee", "tea", "ti"],
+            u: ["u", "you", "yew", "oo", "uh", "yu"],
+            v: ["v", "va", "ve", "vee", "vi", "be", "we"],
+            w: ["w", "wa", "double u", "double you", "wubble u"],
+            x: ["x", "ex", "ax", "eks"],
+            y: ["y", "ya", "why", "wi", "wai", "ye"],
+            z: ["z", "za", "zee", "zed", "zi", "see"]
+        };
+
+        function cloneDefaultData() {
+            return JSON.parse(JSON.stringify(DEFAULT_HUB_DATA));
+        }
+
+        function loadHubData() {
+            try {
+                const raw = localStorage.getItem(HUB_STORAGE_KEY);
+                if (!raw) return cloneDefaultData();
+                const parsed = JSON.parse(raw);
+                if (parsed && Array.isArray(parsed.segments) && parsed.segments.length > 0) {
+                    return parsed;
+                }
+                return cloneDefaultData();
+            } catch (_) {
+                return cloneDefaultData();
+            }
+        }
+
+        function saveHubData() {
+            try {
+                localStorage.setItem(HUB_STORAGE_KEY, JSON.stringify(hubData));
+                return true;
+            } catch (_) {
+                alert("Storage limit reached. Try using smaller images or removing unused items.");
+                return false;
+            }
+        }
+
+        let hubData = loadHubData();
+        let currentSegmentId = hubData.segments[0].id;
+        let currentLevelId = hubData.segments[0].levels[0] ? hubData.segments[0].levels[0].id : "";
+        let itemIndex = 0;
+        let letterStepIndex = 0;
+
+        let editingItemId = null;
+        let pendingImageData = "";
+
+        // Speech Recognition setup
+        const SpeechRecognitionCtor = window.SpeechRecognition || window.webkitSpeechRecognition || null;
+        const recognizer = SpeechRecognitionCtor ? new SpeechRecognitionCtor() : null;
+        let isRecognizing = false;
+        let sessionMatched = false;
+
+        if (recognizer) {
+            recognizer.lang = "en-US";
+            recognizer.continuous = false;
+            recognizer.interimResults = true;
+            recognizer.maxAlternatives = 4;
+
+            recognizer.onstart = function () {
+                isRecognizing = true;
+                sessionMatched = false;
+                document.getElementById("learn-mic-btn").classList.add("listening");
+                setFeedback("Listening...", "#1565c0");
+            };
+
+            recognizer.onend = function () {
+                isRecognizing = false;
+                document.getElementById("learn-mic-btn").classList.remove("listening");
+            };
+
+            recognizer.onerror = function (event) {
+                isRecognizing = false;
+                document.getElementById("learn-mic-btn").classList.remove("listening");
+                setFeedback(formatSpeechError(event.error), "#d32f2f");
+            };
+
+            recognizer.onresult = function (event) {
+                if (sessionMatched) return;
+
+                let latestText = "";
+                let hasFinal = false;
+                const transcripts = [];
+
+                for (let i = event.resultIndex; i < event.results.length; i++) {
+                    const res = event.results[i];
+                    if (res.isFinal) hasFinal = true;
+                    for (let j = 0; j < res.length; j++) {
+                        const t = res[j].transcript.trim();
+                        if (t) {
+                            if (!latestText) latestText = t;
+                            transcripts.push(t);
+                        }
+                    }
+                }
+
+                if (!transcripts.length) return;
+                processSpeechResult(transcripts, latestText, hasFinal);
+            };
+        }
+
+        function formatSpeechError(errCode) {
+            switch (errCode) {
+                case "not-allowed":
+                case "service-not-allowed":
+                    return "Microphone permission blocked. Please allow microphone access in browser/app settings.";
+                case "no-speech":
+                    return "No speech detected. Tap the mic and try again.";
+                case "audio-capture":
+                    return "No microphone found. Check your microphone connection.";
+                case "network":
+                    return "Speech service needs network access or a supported environment.";
+                default:
+                    return "Could not capture voice (" + (errCode || "error") + "). Please try again.";
+            }
+        }
+
+        function stopRecognitionIfRunning() {
+            if (recognizer && isRecognizing) {
+                try {
+                    recognizer.stop();
+                } catch (_) {}
+            }
+            isRecognizing = false;
+            document.getElementById("learn-mic-btn").classList.remove("listening");
+        }
+
+        function toggleRecognition() {
+            if (!recognizer) {
+                setFeedback("Speech recognition is not supported in this browser. Try Chrome or Edge.", "#d32f2f");
+                return;
+            }
+            if (isRecognizing) {
+                stopRecognitionIfRunning();
+                return;
+            }
+            try {
+                recognizer.start();
+            } catch (_) {
+                setFeedback("Unable to start microphone. Please try again.", "#d32f2f");
+            }
+        }
+
+        function speakText(text) {
+            if (!("speechSynthesis" in window) || !text) return;
+            try {
+                window.speechSynthesis.cancel();
+                const utter = new SpeechSynthesisUtterance(text);
+                utter.lang = "en-US";
+                utter.rate = 0.92;
+                window.speechSynthesis.speak(utter);
+            } catch (_) {}
+        }
+
+        function setFeedback(msg, color) {
+            const el = document.getElementById("learn-feedback");
+            el.textContent = msg;
+            el.style.color = color || "#334155";
+        }
+
+        function normalizePhrase(text) {
+            return text
+                .toLowerCase()
+                .replace(/[^a-z0-9\s-]/g, " ")
+                .replace(/\s+/g, " ")
+                .trim();
+        }
+
+        function matchesLetter(transcripts, expectedChar) {
+            const lower = expectedChar.toLowerCase();
+            const variants = LETTER_PHONETICS[lower] || [lower];
+
+            return transcripts.some(function (raw) {
+                const cleaned = normalizePhrase(raw);
+                if (!cleaned) return false;
+                const tokens = cleaned.split(" ");
+
+                return variants.some(function (variant) {
+                    if (cleaned === variant) return true;
+                    if (tokens.includes(variant)) return true;
+                    if (variant.length === 1 && tokens.some(function (tok) {
+                        return tok.length <= 3 && tok.startsWith(variant);
+                    })) {
+                        return true;
+                    }
+                    return false;
+                });
+            });
+        }
+
+        function matchesFullText(transcripts, expectedText) {
+            const target = normalizePhrase(expectedText);
+            if (!target) return false;
+            const compactTarget = target.replace(/\s+/g, "");
+
+            return transcripts.some(function (raw) {
+                const cleaned = normalizePhrase(raw);
+                if (!cleaned) return false;
+                const compactSpoken = cleaned.replace(/\s+/g, "");
+                return (
+                    cleaned === target ||
+                    cleaned.includes(target) ||
+                    compactSpoken === compactTarget
+                );
+            });
+        }
+
+        // Screen navigation
+        function openScreen(screenId) {
+            stopRecognitionIfRunning();
+            stopActiveRecording();
+            document.querySelectorAll(".screen").forEach(function (sec) {
+                sec.classList.remove("active");
+            });
+            document.getElementById(screenId).classList.add("active");
+
+            if (screenId === "learn-screen") {
+                populateLearnSelectors();
+                letterStepIndex = 0;
+                renderLearnStage(false);
+            } else if (screenId === "admin-screen") {
+                populateAdminSelectors();
+                renderAdminSegmentsList();
+                renderAdminLevelsList();
+                renderAdminItemsList();
+            }
+        }
+
+        function openLearnWithSegment(segId) {
+            const exists = hubData.segments.some(function (s) { return s.id === segId; });
+            if (exists) {
+                currentSegmentId = segId;
+                const seg = getCurrentSegment();
+                currentLevelId = seg && seg.levels[0] ? seg.levels[0].id : "";
+                itemIndex = 0;
+                letterStepIndex = 0;
+            }
+            openScreen("learn-screen");
+        }
+
+        function getCurrentSegment() {
+            return hubData.segments.find(function (s) { return s.id === currentSegmentId; }) || hubData.segments[0];
+        }
+
+        function getCurrentLevel() {
+            const seg = getCurrentSegment();
+            if (!seg || !Array.isArray(seg.levels) || !seg.levels.length) return null;
+            return seg.levels.find(function (l) { return l.id === currentLevelId; }) || seg.levels[0];
+        }
+
+        function populateLearnSelectors() {
+            const segSelect = document.getElementById("learn-segment-select");
+            segSelect.innerHTML = "";
+            hubData.segments.forEach(function (seg) {
+                const opt = document.createElement("option");
+                opt.value = seg.id;
+                opt.textContent = (seg.icon ? seg.icon + " " : "") + seg.name;
+                opt.selected = seg.id === currentSegmentId;
+                segSelect.appendChild(opt);
+            });
+
+            const activeSeg = getCurrentSegment();
+            currentSegmentId = activeSeg.id;
+            if (!activeSeg.levels.some(function (l) { return l.id === currentLevelId; })) {
+                currentLevelId = activeSeg.levels[0] ? activeSeg.levels[0].id : "";
+            }
+
+            const lvlSelect = document.getElementById("learn-level-select");
+            lvlSelect.innerHTML = "";
+            activeSeg.levels.forEach(function (lvl) {
+                const opt = document.createElement("option");
+                opt.value = lvl.id;
+                opt.textContent = lvl.name;
+                opt.selected = lvl.id === currentLevelId;
+                lvlSelect.appendChild(opt);
+            });
+        }
+
+        function onLearnSegmentChange() {
+            stopRecognitionIfRunning();
+            currentSegmentId = document.getElementById("learn-segment-select").value;
+            const seg = getCurrentSegment();
+            currentLevelId = seg && seg.levels[0] ? seg.levels[0].id : "";
+            itemIndex = 0;
+            letterStepIndex = 0;
+            populateLearnSelectors();
+            renderLearnStage(false);
+            setFeedback("Tap the microphone and speak.", "#334155");
+        }
+
+        function onLearnLevelChange() {
+            stopRecognitionIfRunning();
+            currentLevelId = document.getElementById("learn-level-select").value;
+            itemIndex = 0;
+            letterStepIndex = 0;
+            renderLearnStage(false);
+            setFeedback("Tap the microphone and speak.", "#334155");
+        }
+
+        function getLetterChars(text) {
+            return text.toUpperCase().replace(/[^A-Z0-9]/g, "").split("");
+        }
+
+        function renderLearnVisual(item, isCompleted) {
+            const visualBox = document.getElementById("learn-visual");
+            const stage = document.getElementById("learn-stage");
+            visualBox.innerHTML = "";
+
+            if (isCompleted && item.color) {
+                stage.style.backgroundColor = item.color + "22";
+                stage.style.borderColor = item.color;
+            } else {
+                stage.style.backgroundColor = "#f8fafc";
+                stage.style.borderColor = "#e2e8f0";
+            }
+
+            if (item.color && currentSegmentId === "colors") {
+                const swatch = document.createElement("div");
+                swatch.className = "color-swatch" + (isCompleted ? " revealed" : "");
+                if (isCompleted) {
+                    swatch.style.backgroundColor = item.color;
+                    swatch.style.color = "#ffffff";
+                    swatch.textContent = "✓";
+                } else {
+                    swatch.style.backgroundColor = "#f1f5f9";
+                    swatch.style.color = "#334155";
+                    swatch.textContent = "?";
+                }
+                visualBox.appendChild(swatch);
+                return;
+            }
+
+            if (item.type === "image" && item.visual) {
+                const img = document.createElement("img");
+                img.src = item.visual;
+                img.alt = item.text;
+                img.className = "photo-display" + (isCompleted ? " celebrate" : "");
+                visualBox.appendChild(img);
+            } else {
+                const span = document.createElement("span");
+                span.textContent = item.visual || "⭐";
+                span.className = "emoji-display" + (isCompleted ? " celebrate" : "");
+                visualBox.appendChild(span);
+            }
+        }
+
+        function renderLearnStage(isCompleted) {
+            const lvl = getCurrentLevel();
+            const slotsEl = document.getElementById("learn-slots");
+            const promptEl = document.getElementById("learn-prompt");
+            updateRecorderStatusUI();
+
+            if (!lvl || !Array.isArray(lvl.items) || !lvl.items.length) {
+                document.getElementById("learn-visual").innerHTML = "<span style='font-size:3rem;'>📭</span>";
+                slotsEl.classList.remove("sentence-mode");
+                slotsEl.textContent = "No Items Yet";
+                promptEl.textContent = "Add items in Admin Studio";
+                return;
+            }
+
+            if (itemIndex >= lvl.items.length) itemIndex = 0;
+            const item = lvl.items[itemIndex];
+            const upperText = item.text.toUpperCase();
+            renderLearnVisual(item, isCompleted);
+
+            if (lvl.mode === "letters") {
+                const chars = getLetterChars(item.text);
+                if (!chars.length) {
+                    slotsEl.classList.add("sentence-mode");
+                    slotsEl.textContent = isCompleted ? upperText : "Say: " + upperText;
+                    promptEl.textContent = isCompleted ? upperText + "!" : "Say: " + item.text;
+                    return;
+                }
+                slotsEl.classList.remove("sentence-mode");
+                const shown = chars.map(function (ch, idx) {
+                    return isCompleted || idx < letterStepIndex ? ch : "_";
+                });
+                slotsEl.textContent = shown.join(" ");
+
+                if (isCompleted) {
+                    promptEl.textContent = upperText + "!";
+                } else {
+                    const nextCh = chars[letterStepIndex] || chars[0];
+                    promptEl.textContent = "Say Letter " + nextCh;
+                }
+            } else {
+                const isLongPhrase = item.text.trim().split(/\s+/).length > 1;
+                slotsEl.classList.toggle("sentence-mode", isLongPhrase);
+                slotsEl.textContent = isCompleted
+                    ? upperText
+                    : (isLongPhrase ? item.text : upperText.split("").map(function () { return "_"; }).join(" "));
+                promptEl.textContent = isCompleted ? upperText + "!" : "Say: " + item.text;
+            }
+        }
+
+        function processSpeechResult(transcripts, latestText, hasFinal) {
+            const lvl = getCurrentLevel();
+            if (!lvl || !lvl.items || !lvl.items.length) return;
+            const item = lvl.items[itemIndex];
+            const upperText = item.text.toUpperCase();
+
+            if (lvl.mode === "letters") {
+                const chars = getLetterChars(item.text);
+                if (!chars.length) {
+                    if (matchesFullText(transcripts, item.text)) {
+                        completeCurrentItem(upperText, item.text);
+                    } else if (hasFinal) {
+                        setFeedback("Heard '" + latestText + "'. Try saying '" + item.text + "'.", "#d32f2f");
+                    }
+                    return;
+                }
+
+                const expectedChar = chars[letterStepIndex];
+                if (matchesLetter(transcripts, expectedChar)) {
+                    sessionMatched = true;
+                    stopRecognitionIfRunning();
+                    letterStepIndex += 1;
+
+                    if (letterStepIndex >= chars.length) {
+                        completeCurrentItem(upperText, item.text);
+                    } else {
+                        renderLearnStage(false);
+                        setFeedback("Heard '" + latestText + "'. Now say Letter " + chars[letterStepIndex] + ".", "#1565c0");
+                    }
+                } else if (hasFinal) {
+                    setFeedback("Heard '" + latestText + "'. Please say Letter " + expectedChar + ".", "#d32f2f");
+                }
+            } else {
+                if (matchesFullText(transcripts, item.text)) {
+                    completeCurrentItem(upperText, item.text);
+                } else if (hasFinal) {
+                    setFeedback("Heard '" + latestText + "'. Try saying '" + item.text + "'.", "#d32f2f");
+                }
+            }
+        }
+
+        function completeCurrentItem(upperText, spokenTarget) {
+            sessionMatched = true;
+            stopRecognitionIfRunning();
+            renderLearnStage(true);
+            setFeedback("Great job! " + upperText + "!", "#2e7d32");
+            speakText(spokenTarget);
+
+            const lvl = getCurrentLevel();
+            setTimeout(function () {
+                if (lvl && lvl.items && lvl.items.length > 0) {
+                    itemIndex = (itemIndex + 1) % lvl.items.length;
+                }
+                letterStepIndex = 0;
+                renderLearnStage(false);
+                setFeedback("Tap the microphone for the next item.", "#334155");
+            }, 2400);
+        }
+
+        function nextItem() {
+            const lvl = getCurrentLevel();
+            if (!lvl || !lvl.items.length) return;
+            stopRecognitionIfRunning();
+            itemIndex = (itemIndex + 1) % lvl.items.length;
+            letterStepIndex = 0;
+            renderLearnStage(false);
+            setFeedback("Tap the microphone and speak.", "#334155");
+        }
+
+        function prevItem() {
+            const lvl = getCurrentLevel();
+            if (!lvl || !lvl.items.length) return;
+            stopRecognitionIfRunning();
+            itemIndex = (itemIndex - 1 + lvl.items.length) % lvl.items.length;
+            letterStepIndex = 0;
+            renderLearnStage(false);
+            setFeedback("Tap the microphone and speak.", "#334155");
+        }
+
+        // Child Voice Recording & Playback (reuses cached MediaStream)
+        let cachedStream = null;
+        let activeRecorder = null;
+        let recordTimer = null;
+        let recordingsByKey = {};
+
+        function getCurrentRecordingKey() {
+            const lvl = getCurrentLevel();
+            const item = lvl && lvl.items[itemIndex] ? lvl.items[itemIndex] : null;
+            return currentSegmentId + ":" + (lvl ? lvl.id : "none") + ":" + (item ? item.id : itemIndex);
+        }
+
+        function updateRecorderStatusUI() {
+            const key = getCurrentRecordingKey();
+            const statusEl = document.getElementById("rec-status");
+            const btnEl = document.getElementById("rec-toggle-btn");
+            if (activeRecorder && activeRecorder.state === "recording") {
+                btnEl.textContent = "Stop Recording";
+                statusEl.textContent = "Recording voice now...";
+                return;
+            }
+            btnEl.textContent = "Record Voice";
+            statusEl.textContent = recordingsByKey[key]
+                ? "Voice saved! Tap 'Listen My Voice'."
+                : "No recording saved yet.";
+        }
+
+        async function getCachedMicStream() {
+            if (cachedStream && cachedStream.active && cachedStream.getAudioTracks().some(function (t) { return t.readyState === "live"; })) {
+                return cachedStream;
+            }
+            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                throw new Error("Audio recording is not supported in this browser.");
+            }
+            cachedStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+            return cachedStream;
+        }
+
+        function stopActiveRecording() {
+            if (recordTimer) {
+                clearTimeout(recordTimer);
+                recordTimer = null;
+            }
+            if (activeRecorder && activeRecorder.state === "recording") {
+                try {
+                    activeRecorder.stop();
+                } catch (_) {}
+            }
+        }
+
+        async function toggleVoiceRecording() {
+            if (activeRecorder && activeRecorder.state === "recording") {
+                stopActiveRecording();
+                return;
+            }
+            stopRecognitionIfRunning();
+            const key = getCurrentRecordingKey();
+            const statusEl = document.getElementById("rec-status");
+
+            try {
+                const stream = await getCachedMicStream();
+                const chunks = [];
+                const recorder = new MediaRecorder(stream);
+                activeRecorder = recorder;
+
+                recorder.ondataavailable = function (e) {
+                    if (e.data && e.data.size > 0) chunks.push(e.data);
+                };
+
+                recorder.onstop = function () {
+                    if (recordTimer) {
+                        clearTimeout(recordTimer);
+                        recordTimer = null;
+                    }
+                    if (chunks.length > 0) {
+                        const blob = new Blob(chunks, { type: recorder.mimeType || "audio/webm" });
+                        if (recordingsByKey[key] && recordingsByKey[key].url) {
+                            URL.revokeObjectURL(recordingsByKey[key].url);
+                        }
+                        recordingsByKey[key] = { blob: blob, url: URL.createObjectURL(blob) };
+                    }
+                    activeRecorder = null;
+                    updateRecorderStatusUI();
+                };
+
+                recorder.start();
+                updateRecorderStatusUI();
+
+                recordTimer = setTimeout(function () {
+                    if (recorder.state === "recording") recorder.stop();
+                }, 4000);
+            } catch (err) {
+                statusEl.textContent = err && err.message ? err.message : "Microphone access denied.";
+            }
+        }
+
+        function playRecordedVoice() {
+            const key = getCurrentRecordingKey();
+            const statusEl = document.getElementById("rec-status");
+            const saved = recordingsByKey[key];
+            if (!saved || !saved.url) {
+                statusEl.textContent = "No recording found yet. Tap 'Record Voice' first.";
+                return;
+            }
+            const audio = new Audio(saved.url);
+            audio.play().catch(function () {
+                statusEl.textContent = "Could not play audio on this device.";
+            });
+        }
+
+        // ADMIN STUDIO LOGIC (Segments, Levels & Items)
+        document.getElementById("item-image-input").addEventListener("change", function (e) {
+            const file = e.target.files && e.target.files[0];
+            if (!file) {
+                pendingImageData = "";
+                return;
+            }
+            const reader = new FileReader();
+            reader.onload = function (ev) {
+                pendingImageData = typeof ev.target.result === "string" ? ev.target.result : "";
+            };
+            reader.readAsDataURL(file);
+        });
+
+        function slugifyId(prefix, text) {
+            const base = text.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "custom";
+            return prefix + "-" + base + "-" + Date.now().toString(36);
+        }
+
+        function populateAdminSelectors() {
+            const lvlSegSel = document.getElementById("level-target-segment");
+            const itemSegSel = document.getElementById("item-segment-select");
+            lvlSegSel.innerHTML = "";
+            itemSegSel.innerHTML = "";
+
+            hubData.segments.forEach(function (seg) {
+                const o1 = document.createElement("option");
+                o1.value = seg.id;
+                o1.textContent = (seg.icon ? seg.icon + " " : "") + seg.name;
+                o1.selected = seg.id === currentSegmentId;
+                lvlSegSel.appendChild(o1);
+
+                const o2 = document.createElement("option");
+                o2.value = seg.id;
+                o2.textContent = (seg.icon ? seg.icon + " " : "") + seg.name;
+                o2.selected = seg.id === currentSegmentId;
+                itemSegSel.appendChild(o2);
+            });
+
+            syncItemLevelDropdown();
+        }
+
+        function syncItemLevelDropdown() {
+            const segId = document.getElementById("item-segment-select").value;
+            const seg = hubData.segments.find(function (s) { return s.id === segId; }) || hubData.segments[0];
+            const lvlSel = document.getElementById("item-level-select");
+            lvlSel.innerHTML = "";
+            if (!seg || !seg.levels.length) return;
+
+            seg.levels.forEach(function (lvl) {
+                const opt = document.createElement("option");
+                opt.value = lvl.id;
+                opt.textContent = lvl.name;
+                lvlSel.appendChild(opt);
+            });
+        }
+
+        function createNewSegment() {
+            const nameEl = document.getElementById("new-segment-name");
+            const iconEl = document.getElementById("new-segment-icon");
+            const name = nameEl.value.trim();
+            if (!name) {
+                alert("Please enter a segment name.");
+                return;
+            }
+            const segId = slugifyId("seg", name);
+            const newSeg = {
+                id: segId,
+                name: name,
+                icon: iconEl.value.trim() || "📚",
+                levels: [
+                    {
+                        id: slugifyId("lvl", "level-1"),
+                        name: "Level 1: Practice",
+                        mode: "full",
+                        items: []
+                    }
+                ]
+            };
+            hubData.segments.push(newSeg);
+            currentSegmentId = segId;
+            currentLevelId = newSeg.levels[0].id;
+            saveHubData();
+
+            nameEl.value = "";
+            iconEl.value = "";
+            populateAdminSelectors();
+            renderAdminSegmentsList();
+            renderAdminLevelsList();
+            renderAdminItemsList();
+        }
+
+        function deleteSegment(segId) {
+            if (hubData.segments.length <= 1) {
+                alert("At least one segment must remain.");
+                return;
+            }
+            hubData.segments = hubData.segments.filter(function (s) { return s.id !== segId; });
+            currentSegmentId = hubData.segments[0].id;
+            currentLevelId = hubData.segments[0].levels[0] ? hubData.segments[0].levels[0].id : "";
+            itemIndex = 0;
+            letterStepIndex = 0;
+            saveHubData();
+            populateAdminSelectors();
+            renderAdminSegmentsList();
+            renderAdminLevelsList();
+            renderAdminItemsList();
+        }
+
+        function createNewLevel() {
+            const segId = document.getElementById("level-target-segment").value;
+            const nameEl = document.getElementById("new-level-name");
+            const modeEl = document.getElementById("new-level-mode");
+            const name = nameEl.value.trim();
+            if (!name) {
+                alert("Please enter a level name.");
+                return;
+            }
+            const seg = hubData.segments.find(function (s) { return s.id === segId; });
+            if (!seg) return;
+
+            const newLvl = {
+                id: slugifyId("lvl", name),
+                name: name,
+                mode: modeEl.value,
+                items: []
+            };
+            seg.levels.push(newLvl);
+            currentSegmentId = seg.id;
+            currentLevelId = newLvl.id;
+            saveHubData();
+
+            nameEl.value = "";
+            populateAdminSelectors();
+            document.getElementById("item-segment-select").value = seg.id;
+            syncItemLevelDropdown();
+            document.getElementById("item-level-select").value = newLvl.id;
+            renderAdminLevelsList();
+            renderAdminItemsList();
+        }
+
+        function deleteLevel(segId, lvlId) {
+            const seg = hubData.segments.find(function (s) { return s.id === segId; });
+            if (!seg) return;
+            if (seg.levels.length <= 1) {
+                alert("Each segment needs at least one level.");
+                return;
+            }
+            seg.levels = seg.levels.filter(function (l) { return l.id !== lvlId; });
+            if (currentLevelId === lvlId) {
+                currentLevelId = seg.levels[0].id;
+                itemIndex = 0;
+                letterStepIndex = 0;
+            }
+            saveHubData();
+            populateAdminSelectors();
+            renderAdminLevelsList();
+            renderAdminItemsList();
+        }
+
+        function saveLearningItem() {
+            const segId = document.getElementById("item-segment-select").value;
+            const lvlId = document.getElementById("item-level-select").value;
+            const textInput = document.getElementById("item-text-input");
+            const emojiInput = document.getElementById("item-emoji-input");
+            const colorInput = document.getElementById("item-color-input");
+            const fileInput = document.getElementById("item-image-input");
+
+            const cleanText = textInput.value.trim();
+            if (!cleanText) {
+                alert("Please enter a word, number, shape, or sentence.");
+                return;
+            }
+
+            const seg = hubData.segments.find(function (s) { return s.id === segId; });
+            const lvl = seg ? seg.levels.find(function (l) { return l.id === lvlId; }) : null;
+            if (!lvl) return;
+
+            const emojiVal = emojiInput.value.trim();
+            const colorVal = seg && seg.id === "colors" ? colorInput.value : "";
+
+            if (editingItemId) {
+                const target = lvl.items.find(function (it) { return it.id === editingItemId; });
+                if (target) {
+                    target.text = cleanText;
+                    if (pendingImageData) {
+                        target.type = "image";
+                        target.visual = pendingImageData;
+                    } else if (emojiVal) {
+                        target.type = "emoji";
+                        target.visual = emojiVal;
+                    } else if (!target.visual) {
+                        target.type = "emoji";
+                        target.visual = "⭐";
+                    }
+                    if (colorVal) target.color = colorVal;
+                }
+                cancelEditItem();
+            } else {
+                const newItem = pendingImageData
+                    ? { id: slugifyId("itm", cleanText), text: cleanText, type: "image", visual: pendingImageData, color: colorVal }
+                    : { id: slugifyId("itm", cleanText), text: cleanText, type: "emoji", visual: emojiVal || "⭐", color: colorVal };
+                lvl.items.push(newItem);
+                textInput.value = "";
+                emojiInput.value = "";
+                fileInput.value = "";
+                pendingImageData = "";
+            }
+
+            saveHubData();
+            renderAdminItemsList();
+        }
+
+        function startEditItem(segId, lvlId, itemId) {
+            const seg = hubData.segments.find(function (s) { return s.id === segId; });
+            const lvl = seg ? seg.levels.find(function (l) { return l.id === lvlId; }) : null;
+            const item = lvl ? lvl.items.find(function (it) { return it.id === itemId; }) : null;
+            if (!item) return;
+
+            document.getElementById("item-segment-select").value = segId;
+            syncItemLevelDropdown();
+            document.getElementById("item-level-select").value = lvlId;
+
+            editingItemId = item.id;
+            pendingImageData = "";
+            document.getElementById("item-form-title").textContent = "3. Edit Item: " + item.text;
+            document.getElementById("item-text-input").value = item.text;
+            document.getElementById("item-emoji-input").value = item.type === "emoji" ? item.visual : "";
+            document.getElementById("item-image-input").value = "";
+            if (item.color) document.getElementById("item-color-input").value = item.color;
+            document.getElementById("save-item-btn").textContent = "Update Item";
+            document.getElementById("cancel-edit-item-btn").style.display = "inline-block";
+        }
+
+        function cancelEditItem() {
+            editingItemId = null;
+            pendingImageData = "";
+            document.getElementById("item-form-title").textContent = "3. Add Learning Item";
+            document.getElementById("item-text-input").value = "";
+            document.getElementById("item-emoji-input").value = "";
+            document.getElementById("item-image-input").value = "";
+            document.getElementById("save-item-btn").textContent = "Save Item";
+            document.getElementById("cancel-edit-item-btn").style.display = "none";
+        }
+
+        function deleteLearningItem(segId, lvlId, itemId) {
+            const seg = hubData.segments.find(function (s) { return s.id === segId; });
+            const lvl = seg ? seg.levels.find(function (l) { return l.id === lvlId; }) : null;
+            if (!lvl) return;
+            lvl.items = lvl.items.filter(function (it) { return it.id !== itemId; });
+            if (editingItemId === itemId) cancelEditItem();
+            itemIndex = 0;
+            letterStepIndex = 0;
+            saveHubData();
+            renderAdminItemsList();
+        }
+
+        function renderAdminSegmentsList() {
+            const el = document.getElementById("admin-segments-list");
+            el.innerHTML = "";
+            hubData.segments.forEach(function (seg) {
+                const card = document.createElement("div");
+                card.className = "item-card";
+
+                const info = document.createElement("div");
+                info.className = "item-info";
+                info.textContent = (seg.icon || "📚") + " " + seg.name + " (" + seg.levels.length + " levels)";
+
+                const delBtn = document.createElement("button");
+                delBtn.type = "button";
+                delBtn.className = "btn btn-danger btn-sm";
+                delBtn.textContent = "Delete";
+                delBtn.onclick = function () { deleteSegment(seg.id); };
+
+                card.appendChild(info);
+                card.appendChild(delBtn);
+                el.appendChild(card);
+            });
+        }
+
+        function renderAdminLevelsList() {
+            const segId = document.getElementById("level-target-segment").value;
+            const seg = hubData.segments.find(function (s) { return s.id === segId; });
+            const el = document.getElementById("admin-levels-list");
+            el.innerHTML = "";
+            if (!seg) return;
+
+            seg.levels.forEach(function (lvl) {
+                const card = document.createElement("div");
+                card.className = "item-card";
+
+                const info = document.createElement("div");
+                info.className = "item-info";
+
+                const title = document.createElement("span");
+                title.textContent = lvl.name;
+
+                const badge = document.createElement("span");
+                badge.className = "badge-pill";
+                badge.textContent = lvl.mode === "letters" ? "Letters" : "Full Speech";
+
+                info.appendChild(title);
+                info.appendChild(badge);
+
+                const delBtn = document.createElement("button");
+                delBtn.type = "button";
+                delBtn.className = "btn btn-danger btn-sm";
+                delBtn.textContent = "Delete";
+                delBtn.onclick = function () { deleteLevel(seg.id, lvl.id); };
+
+                card.appendChild(info);
+                card.appendChild(delBtn);
+                el.appendChild(card);
+            });
+        }
+
+        function renderAdminItemsList() {
+            const segId = document.getElementById("item-segment-select").value;
+            const lvlId = document.getElementById("item-level-select").value;
+            const seg = hubData.segments.find(function (s) { return s.id === segId; });
+            const lvl = seg ? seg.levels.find(function (l) { return l.id === lvlId; }) : null;
+            const el = document.getElementById("admin-items-list");
+            el.innerHTML = "";
+
+            if (!lvl || !lvl.items.length) {
+                el.innerHTML = "<div style='color:#64748b;font-size:0.9rem;'>No items in this level yet.</div>";
+                return;
+            }
+
+            lvl.items.forEach(function (item) {
+                const card = document.createElement("div");
+                card.className = "item-card";
+
+                const info = document.createElement("div");
+                info.className = "item-info";
+
+                if (item.type === "image" && item.visual) {
+                    const img = document.createElement("img");
+                    img.src = item.visual;
+                    img.alt = item.text;
+                    img.className = "item-thumb";
+                    info.appendChild(img);
+                } else {
+                    const em = document.createElement("span");
+                    em.textContent = item.visual || "⭐";
+                    em.style.fontSize = "1.4rem";
+                    info.appendChild(em);
+                }
+
+                const txt = document.createElement("span");
+                txt.textContent = item.text;
+                info.appendChild(txt);
+
+                if (item.color) {
+                    const dot = document.createElement("span");
+                    dot.className = "color-dot";
+                    dot.style.backgroundColor = item.color;
+                    info.appendChild(dot);
+                }
+
+                const actions = document.createElement("div");
+                actions.className = "item-actions";
+
+                const editBtn = document.createElement("button");
+                editBtn.type = "button";
+                editBtn.className = "btn btn-accent btn-sm";
+                editBtn.textContent = "Edit";
+                editBtn.onclick = function () { startEditItem(seg.id, lvl.id, item.id); };
+
+                const delBtn = document.createElement("button");
+                delBtn.type = "button";
+                delBtn.className = "btn btn-danger btn-sm";
+                delBtn.textContent = "Delete";
+                delBtn.onclick = function () { deleteLearningItem(seg.id, lvl.id, item.id); };
+
+                actions.appendChild(editBtn);
+                actions.appendChild(delBtn);
+
+                card.appendChild(info);
+                card.appendChild(actions);
+                el.appendChild(card);
+            });
+        }
+
+        // Initial render
+        populateLearnSelectors();
+        renderLearnStage(false);
+    </script>
+</body>
+</html>
